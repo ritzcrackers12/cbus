@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consumer Behavior final lookup</title>
+<meta name="claude:search" content="An open-notes lookup page for a Consumer Behavior final exam. Type a behavior from a question, like 'researches a lot', or a concept name, and it lists the matching concepts with definitions, look-alikes and traps. Also has problem-to-tactic answers, decision guides, complete lists for EXCEPT questions, decision-rule methods and lecture slide visuals. Like a searchable cheat sheet or study index.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:light-dark(#fff,#1b1a19);--card:light-dark(#fff,#252423);--ink:light-dark(#000,#f2f2f2);--mut:light-dark(#444,#bbb);--line:light-dark(#e1dfdd,#3b3a39);--acc:light-dark(#2b579a,#6f9be0);--h:light-dark(#000,#f2f2f2);--soft:light-dark(#eff4fb,#22303f);--hl:light-dark(#fff200,#5c5200)}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Carlito,Calibri,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 16px}.scroll{overflow-x:auto}
+h1,h2,h3{font-weight:700;line-height:1.15;margin:0}
+mark{background:var(--hl);color:inherit;padding:0 1px}
+b,strong{font-weight:700}
+button{font:inherit;cursor:pointer}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:var(--card);border-bottom:1px solid var(--line)}
+.bar{background:#2b579a;color:#fff}.bar .w{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding-top:8px;padding-bottom:8px}
+.bar h1{font-size:18px}.bar span{opacity:.85;font-size:14px}
+.sb{display:flex;gap:8px;margin:10px 0}
+#q{flex:1;font:inherit;font-size:19px;padding:10px 12px;border:1px solid #8a8886;border-radius:4px;background:var(--card);color:var(--ink);min-height:48px}
+#q:focus{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);outline:none}
+#clr{border:1px solid #8a8886;background:var(--card);color:var(--ink);border-radius:4px;padding:0 16px;min-height:48px}
+nav.tabs{display:flex;gap:2px}nav.tabs button{flex:none;border:0;background:none;color:var(--mut);padding:8px 12px;border-bottom:3px solid transparent;min-height:44px}
+nav.tabs button[aria-selected=true]{color:var(--acc);border-color:var(--acc);font-weight:700}
+</style>
+<header><div class="bar"><div class="w"><h1>Consumer Behavior final lookup</h1><span>Type a concept or a behavior. Separate several with ; (e.g. modeling; JND). Press / to search, Esc to clear.</span></div></div><div class="w">
+ <div class="sb"><input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. researches a lot ; JND ; conjunctive" aria-label="Search"><button id="clr" type="button">Clear</button></div>
+ <nav class="tabs scroll" role="tablist">
+  <button role="tab" data-t="search" aria-selected="true">Search</button>
+  <button role="tab" data-t="tactics">Problem → tactic</button>
+  <button role="tab" data-t="guides">Decision guides</button>
+  <button role="tab" data-t="lists">Full lists</button>
+  <button role="tab" data-t="rules">Decision rules</button>
+  <button role="tab" data-t="visuals">Visuals</button>
+  <button role="tab" data-t="all">All concepts A–Z</button>
+ </nav>
+</div></header>
+
+<style>
+main{padding:18px 0 60px}section[data-p]{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:12px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:14px 18px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.cc h3{font-size:20px;color:var(--h);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.lec{font-size:13px;color:var(--mut);font-weight:400}
+.pr{font-size:12px;border-radius:2px;padding:1px 6px;background:var(--soft);color:var(--acc);font-weight:700}.pr.p3{color:var(--mut);background:var(--bg);font-weight:400}
+.d{margin:6px 0 0}.s{margin:6px 0 0;font-size:15px}.s>i{color:var(--mut);font-style:normal}
+.vs{margin:8px 0 0;font-size:15px;border-left:3px solid var(--line);padding-left:10px}
+.tr{margin:8px 0 0;font-size:15px;border-left:3px solid var(--acc);padding:2px 10px}.tr>i{color:var(--acc);font-style:normal;font-weight:700}
+.cues{margin:8px 0 0;font-size:13px;color:var(--mut)}
+.vb{margin-top:8px;border:1px solid var(--line);background:none;color:var(--acc);border-radius:2px;padding:4px 10px;font-size:14px;min-height:36px}
+.lab{font-size:15px;font-weight:700;color:var(--h);margin:22px 0 8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.term{font-size:26px;color:var(--acc);margin:28px 0 0}.term:first-child{margin-top:4px}
+.hint{color:var(--mut)}
+.qs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.qs button{border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:2px;padding:6px 12px;min-height:36px;font-size:14px}
+.sl{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:12px 16px;margin:0 0 8px}
+.sl h4{margin:0;font-size:16px}.sl h4 span{color:var(--mut);font-weight:400;font-size:14px}
+.sl p{margin:6px 0 0;white-space:pre-line;font-size:15px}.sl .nt{color:var(--mut);white-space:normal}
+.more{border:1px solid var(--line);background:var(--card);color:var(--acc);border-radius:2px;padding:6px 14px;min-height:40px}
+.blk{border:1px solid var(--line);margin:0 0 18px}
+.bh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:12px 16px 0}
+.bh h2{font-size:24px}.bh span{color:var(--mut);font-size:14px}
+.bt{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:0 10px;margin-top:6px}
+.bt button{flex:none;border:0;background:none;color:var(--mut);padding:8px 10px;border-bottom:3px solid transparent;min-height:42px;font-size:16px}
+.bt button[aria-selected=true]{color:var(--ink);border-color:var(--acc);font-weight:700}
+.bp{padding:12px 16px 16px;font-size:18px;line-height:1.55}.bp[hidden]{display:none}
+.bp .d{margin:0}.bp p{margin:0 0 10px}.bp .s,.bp .tr,.bp .vs{font-size:17px}
+.alt{font-size:15px;color:var(--mut);padding:0 16px 12px}.alt button{border:0;background:none;color:var(--acc);text-decoration:underline;padding:0 4px;min-height:32px;font-size:15px}
+.bp .sl{border:0;border-bottom:1px solid var(--line);padding:10px 0;margin:0}.bp .sl:last-child{border:0}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:12px}
+</style>
+<main><div class="w">
+
+<section data-p="search" class="on">
+ <div id="res"></div>
+ <div id="empty">
+  <p class="hint">Start typing. Each term shows its one best-matching concept, with tabs for the definition, everything on the slides, examples and slide images. Try:</p>
+  <div class="qs" id="tries"></div>
+  <p class="lab">Exam strategy from the review session</p>
+  <div class="grid">
+   <div class="cc"><h3>Eliminate first</h3><p class="d">Cross out answers you can rule out before hunting for the right one. Pairs that are "two sides of the same coin" (fine vs. reward) usually cancel out unless the context favors one side.</p></div>
+   <div class="cc"><h3>Read the whole question</h3><p class="d">He isn't trying to trick you. Don't lock onto one word: read the motive (Maslow house "to impress") and the full scenario.</p></div>
+   <div class="cc"><h3>Weigh the clues</h3><p class="d">When signals conflict (problem-solving level), go with where most of them point.</p></div>
+   <div class="cc"><h3>Pace</h3><p class="d">75 questions, ~110 minutes ≈ 88 seconds each. Answer what you know, look up only what you're unsure of. About 5–10 questions are the hardest tier.</p></div>
+  </div>
+ </div>
+</section>
+
+<section data-p="tactics"><p class="hint">Find the situation the question describes, then the tactic that fits and why the tempting options don't.</p><div class="grid" id="tac"></div></section>
+<section data-p="guides"><p class="hint">For questions where you place something on a scale or weigh clues.</p><div id="gui"></div></section>
+<section data-p="lists"><p class="hint">Complete membership lists, for "all of the following EXCEPT" and "which is NOT" questions.</p><div class="grid" id="lis"></div></section>
+<section data-p="rules"><div id="rul"></div></section>
+<section data-p="visuals"><p class="hint">Full lecture slides. Click to enlarge.</p><div class="grid" id="vis"></div><h3 class="vh">Every concept-related image from the slides (decorative ones removed)</h3><input id="vq" type="search" placeholder="Filter images, e.g. Maslow, VALS, circumplex" aria-label="Filter slide images"><div class="ig" id="vall"></div></section>
+<section data-p="all"><div id="az"></div></section>
+
+</div></main>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--card)}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{font-weight:700;background:var(--acc);color:#fff}
+.gb{margin:0 0 22px}.gb h3{font-size:20px;color:var(--h);margin:0 0 8px}.gb p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.cc ul{margin:6px 0 0;padding-left:20px}.cc li{margin:2px 0}
+.x{margin:8px 0 0;font-size:15px;font-weight:700}
+.vi{padding:0;overflow:hidden;text-align:left;color:var(--ink)}.vi img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#fff}.vi div{padding:10px 12px;font-size:15px}
+.si img{aspect-ratio:auto;object-fit:contain;max-height:420px;border-bottom:1px solid var(--line)}.sm{display:block;font-size:13px;color:var(--mut);margin-bottom:3px}
+.vh{margin:28px 0 8px;font-size:18px}#vq{width:100%;min-height:44px;font:inherit;font-size:16px;padding:8px 12px;border:1px solid #888;border-radius:2px;margin-bottom:12px;background:#fff;color:#000}
+.gl{all:unset;color:#0b57d0;text-decoration:underline;cursor:pointer;font-weight:inherit}.gl:hover{color:#063a8c}.gl:focus-visible{outline:2px solid #0b57d0}
+.gbox{border:1px solid #9bb7e8;background:#f3f7fe;padding:10px 14px;margin:8px 0 12px;font-size:16px}.gbox p{margin:6px 0}.gsrc{font-size:13px;color:#0b57d0;font-weight:600;margin-bottom:4px}.gpar{color:#444;font-size:14px}.gbox a{color:#0b57d0}
+ol.ex5{margin:0 0 14px;padding-left:24px;font-size:17px}ol.ex5 li{margin:0 0 6px}
+.lk{margin:0 0 18px}.lk h4{margin:0 0 6px;font-size:16px}.lk table{border-collapse:collapse;width:100%;font-size:15px}.lk th,.lk td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top}.lk th{background:#e8eef8;color:#000;font-weight:700}.lk tr.me td{background:#fffbe0}.lk a{color:#0b57d0}.tip{margin:6px 0 0;font-size:15px}
+.fixn{margin:0 0 8px;font-size:15px;color:#444}.fixn b{color:#000}
+#lb{position:fixed;inset:0;background:rgba(10,10,12,.92);z-index:50;display:none;align-items:center;justify-content:center;flex-direction:column;padding:12px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:85vh;background:#fff;border-radius:6px}#lb p{color:#eee;margin:10px 0 0}
+#lb button{position:absolute;top:12px;right:12px;min-height:44px;border:0;border-radius:8px;padding:0 16px;background:#fff;color:#111}
+.az h4{margin:18px 0 6px;font-size:18px;color:var(--h)}.az a{display:inline-block;margin:0 14px 6px 0;color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;font-weight:700}}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Slide"><button type="button" id="lbx">Close</button><img alt="" id="lbi"><p id="lbt"></p></div>
+
+<script src="data_concepts.js?v=9"></script>
+<script src="data_more.js?v=9"></script>
+<script src="slides.js?v=9"></script>
+<script src="images.js?v=9"></script>
+<script src="data_ex.js?v=9"></script>
+<script src="data_gloss.js?v=9"></script>
+<script src="data_alike.js?v=9"></script>
+<script>
+{
+const VIS=[
+["motivation-model","Model of motivation: actual vs. desired state → tension → drive → goal object","motivation gap tension drive goal object L3"],
+["involvement","What increases involvement","involvement relevance risk inconsistent needs L3"],
+["risk","Types of perceived risk","risk performance physical social psychological time financial L3"],
+["regulatory-focus","Regulatory focus: promotion vs. prevention","promotion prevention regulatory focus L3"],
+["means-end","Means-end chain (laddering)","laddering attribute consequence value L4"],
+["perceptual-process","Perceptual process inside MAO model","perceptual process exposure attention interpretation mao L5"],
+["factors","Individual, situational, stimulus factors","individual situational stimulus factors attention L5"],
+["stimulus-factors","Stimulus factors that catch attention","stimulus factors size color novelty contrast L5"],
+["colors","Color meanings","color yellow red blue green L6"],
+["expectation","Expectation bias: Crystal Pepsi","expectation bias crystal pepsi L6"],
+["pavlov","Classical conditioning: UCS, UCR, CS, CR","pavlov classical conditioning ucs cs meat powder bell L7"],
+["learning-models","Learning under high vs. low involvement (slide; cognitive half doesn't render — see guide)","learning classical operant involvement L7"],
+["memory","Memory encoding process","sensory short-term long-term memory rehearsal L7"],
+["network","Associative network and retrieval cues","associative network retrieval cue spreading activation L7"],
+["abc","Components of attitude (ABC)","affect beliefs conation attitude components L8"],
+["hierarchies","Attitude learning hierarchies","standard learning low involvement emotional hierarchy L8"],
+["functions","Functions of attitudes","utilitarian value-expressive ego-defensive knowledge L8"],
+["central-peripheral","Central vs. peripheral cues","central peripheral cues L9"],
+["message-structure","Message structure: one- vs. two-sided, framing","two-sided framing message structure L9"],
+["pkm","Persuasion Knowledge Model","persuasion knowledge skeptical L9"],
+["circumplex","Circumplex model of affect (valence × activation)","circumplex emotion valence activation joy excitement L10"],
+["mood","What is a mood","mood emotion L10"],
+["decision-process","Consumer decision process","decision process stages L11"],
+["problem-solving","Routine / limited / extended continuum","routine limited extended problem solving L11"],
+["satisfaction","Determinants of satisfaction","instrumental symbolic affective satisfaction L11"],
+["dissatisfaction","Dissatisfaction responses","voice return exit word of mouth L11"],
+["effort","Compensatory vs. non-compensatory vs. heuristics (effort/accuracy)","compensatory heuristics effort L12"],
+["compensatory","Compensatory rules: simple and weighted additive","weighted additive compensatory L12"],
+["rules","Non-compensatory rules","lexicographic conjunctive disjunctive elimination by aspects L12"],
+["combine","Consumers combine strategies","consideration set combine rules L12"],
+["dissonance","Reducing post-purchase dissonance","dissonance L13"],
+["disposal","Retain or dispose","disposal L13"],
+["self-concept","Self-concept: actual/ideal × private/social","self concept ideal actual L14"],
+["lifestyle","How lifestyle is measured","lifestyle psychographics L14"],
+["loyalty","Three-factor model of brand loyalty","brand loyalty L15"],
+["brand-relationship","Drivers of brand relationship","brand relationship L15"]];
+const C=window.CONCEPTS,T=window.TACTICS,G=window.GUIDES,L=window.LISTS,R=window.RULES,S=window.SLIDES||[];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const STOP=new Set('a an the of to in and or is are was were be it its this that they them their he she his her for on with as at by from but not do does did what which who how why when would should could best most likely following all above none these those than then so if into about has have had i my you your we our person consumer consumers brand company marketer'.split(' '));
+const stem=w=>w.replace(/(ing|ed|es|s|ly)$/,'').replace(/'s$/,'');
+const toks=s=>s.toLowerCase().replace(/[^a-z0-9%' ]+/g,' ').split(/\s+/).filter(w=>w&&!STOP.has(w)).map(stem).filter(w=>w.length>1);
+const pri=p=>p==1?'<span class="pr">Expect it</span>':p==3?'<span class="pr p3">Unlikely</span>':'';
+const KEY=[...new Set(C.flatMap(c=>c.n.replace(/\(.*?\)/g,'').split(/\s*(?:\/|vs\.|;)\s*/)).map(x=>x.trim()).filter(x=>x.length>3).concat(['MAO','JND','UCS','UCR','CS','CR','drive','goal object','tension','involvement','perceived risk','peripheral cue','central cue','peripheral cues','central cues','beliefs','affect','conation','cognition','utilitarian','value-expressive','ego-defensive','knowledge function','instrumental performance','symbolic performance','affective performance','classical conditioning','operant conditioning','modeling','rote learning','short-term memory','long-term memory','sensory memory','retrieval cue','spreading activation','stimulus generalization','stimulus discrimination','routine','limited','extended','internal search','external search','consideration set','lexicographic','conjunctive','disjunctive','elimination-by-aspects','weighted additive','simple additive','compensatory','non-compensatory','valence','activation','mood','emotion','voice','exit','word of mouth','opportunity','ability','motivation','attention','exposure','interpretation','perception','comprehension','satisfaction','dissonance','heuristic','bias','availability','representativeness','manifest','latent','primary data','secondary data','correlation','causation','experiment','approach','avoidance','biogenic','psychogenic','innate','learned'])
+)].sort((a,b)=>b.length-a.length);
+const KRE=new RegExp('\\b('+KEY.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','g');
+function hl(s,ts){s=esc(s).replace(KRE,'<b>$1</b>');if(!ts.length)return s;const re=new RegExp('\\b('+ts.map(t=>t.replace(/[^a-z0-9%]/g,'')).filter(Boolean).join('|')+')[a-z]*','gi');return s.split(/(<[^>]+>)/).map(p=>p[0]==='<'?p:p.replace(re,'<mark>$&</mark>')).join('')}
+const vmap=Object.fromEntries(VIS.map(v=>[v[0],v]));
+function card(c,ts){
+ const v=(c.v||[]).map(x=>`<div class="vs">Not to confuse with <b>${esc(x[0])}</b>: ${hl(x[1],ts)}</div>`).join('');
+ const g=(c.g||[]).filter(x=>vmap[x]).map(x=>`<button class="vb" data-v="${x}">See slide</button>`).join(' ');
+ return `<article class="cc"><h3>${hl(c.n,ts)} <span class="lec">L${c.l}</span>${pri(c.p)}</h3><p class="d">${hl(c.d,ts)}</p>${c.s?`<p class="s"><i>Shows up as:</i> ${hl(c.s,ts)}</p>`:''}${v}${c.t?`<p class="tr"><i>Trap:</i> ${hl(c.t,ts)}</p>`:''}<p class="cues">Cues: ${hl((c.c||[]).join(' · '),ts)}</p>${g}</article>`}
+function tcard(t,ts){return `<article class="cc"><h3>${hl(t.q,ts)}</h3><p class="d"><i>Do:</i> ${hl(t.a,ts)}</p><p class="s"><i>Why:</i> ${hl(t.why,ts)}</p>${t.no?`<p class="tr"><i>Not:</i> ${hl(t.no,ts)}</p>`:''}</article>`}
+function gtab(g){return `<div class="gb"><h3>${esc(g.t)}</h3><div class="scroll"><table class="stack"><thead><tr>${g.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${g.rows.map(r=>`<tr>${r.map((x,i)=>`<td data-l="${esc(g.cols[i])}">${i==0?'<b>'+esc(x)+'</b>':esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${g.note?`<p>${esc(g.note)}</p>`:''}</div>`}
+function lcard(l,ts){return `<article class="cc"><h3>${hl(l.t,ts)}</h3><ul>${l.i.map(x=>`<li>${hl(x,ts)}</li>`).join('')}</ul>${l.x?`<p class="x">${hl(l.x,ts)}</p>`:''}</article>`}
+function rcard(r,ts){return `<article class="cc"><h3>${hl(r.n,ts)}</h3><p class="d"><i>How:</i> ${hl(r.how,ts)}</p><p class="s"><i>Tell:</i> ${hl(r.tell,ts)}</p>${r.ex?`<p class="tr"><i>Worked:</i> ${esc(r.ex)}</p>`:''}</article>`}
+function scard(r,ts){return `<div class="sl"><h4>${hl(r.t,ts)} <span>· L${r.l} ${esc(r.d)} · slide ${r.s}</span></h4>${r.x?`<p>${hl(r.x,ts)}</p>`:''}${r.n?`<p class="nt">Notes: ${hl(r.n,ts)}</p>`:''}</div>`}
+function icard(h,d,l,s){return `<button class="cc vi si" data-im="${h}" data-cap="${esc((l==17?'Review deck':'L'+l)+' · slide '+s+' — '+d)}"><img src="img/${h}.jpg" alt="" loading="lazy"><div><span class="sm">${l==17?'Review deck':'Lecture '+l} · slide ${s}</span>${esc(d)}</div></button>`}
+function slideImgs(rows,max){const seen=new Set(),out=[];for(const r of rows){for(const [h,d] of (window.IMGS[r.l+'-'+r.s]||[])){if(seen.has(h))continue;seen.add(h);out.push(icard(h,d,r.l,r.s))}}return out.slice(0,max)}
+function vcard(v){return `<button class="cc vi" data-v="${v[0]}"><img src="vis/${v[0]}.jpg" alt="${esc(v[1])}" loading="lazy" width="1100" height="619"><div>${esc(v[1])}</div></button>`}
+// scoring
+function score(q,ts,name,cues,body,p){
+ let s=0;const ql=q.toLowerCase().trim(),nl=name.toLowerCase(),cl=cues.map(x=>x.toLowerCase());
+ if(ql.length>2){if(nl.includes(ql))s+=40;if(ql.includes(nl)&&nl.length>4)s+=25;for(const c of cl){if(c.includes(ql))s+=18;else if(ql.includes(c)&&c.length>3)s+=16}}
+ const nt=new Set(toks(name)),ct=new Set(toks(cues.join(' '))),bt=new Set(toks(body));
+ let hit=0;for(const t of ts){let h=0;if(nt.has(t))h+=8;if(ct.has(t))h+=5;if(bt.has(t))h+=1.5;
+  if(!h){for(const x of nt)if(x.startsWith(t)&&t.length>3){h+=4;break}for(const x of ct)if(x.startsWith(t)&&t.length>3){h+=2;break}}
+  if(h)hit++;s+=h}
+ if(ts.length>1)s*=0.5+0.5*hit/ts.length;
+ return s*(p==1?1.25:p==3?0.7:1)}
+const res=document.getElementById('res'),emp=document.getElementById('empty'),q=document.getElementById('q');
+const tabsOf=['Definition','All information from slides','Examples','Look-alikes','Images from slides','Practice exam'];
+const STK=S.map(r=>{const a=toks(r.t+' '+r.x+' '+r.n);return {set:new Set(a),all:a}});
+function slidesFor(c){
+ const base=c.n.replace(/\(.*?\)/g,' '),alias=(c.n.match(/\((.*?)\)/)||[])[1]||'';
+ const groups=[toks(base)].concat(alias.split(/,|\//).map(x=>toks(x)).filter(x=>x.length>1)).filter(g=>g.length);
+ if(/\(/.test(c.n))groups.push(toks(c.n));
+ const out=[];S.forEach((r,i)=>{const k=STK[i];let best=0;for(const g of groups){if(g.every(t=>k.set.has(t))){const n=k.all.filter(t=>g.includes(t)).length;best=Math.max(best,n+(toks(r.t).some(t=>g.includes(t))?5:0))}}if(best)out.push([best,r])});
+ return out.sort((a,b)=>b[0]-a[0]).slice(0,15).map(x=>x[1]).sort((a,b)=>a.l-b.l||a.s-b.s)}
+function imgsFor(c){const ids=new Set((c.g||[]).filter(x=>vmap[x]));const z=c.n.replace(/\(.*?\)/g,' ');
+ VIS.map(x=>[score(z,toks(z),x[1],[],x[2],2),x]).filter(x=>x[0]>8).sort((a,b)=>b[0]-a[0]).slice(0,3).forEach(x=>ids.add(x[1][0]));return [...ids].map(i=>vmap[i])}
+const GL=(window.GLOSS||[]).map((g,i)=>({i,t:g[0],of:g[1],d:g[2],a:g[3]||[]}));
+const GBY={};GL.forEach(g=>(GBY[g.of]=GBY[g.of]||[]).push(g));
+function glossFor(c){const own=GBY[c.n]||[];const long=GL.filter(g=>g.of!==c.n&&g.t.includes(' ')&&g.t.length>9);return own.concat(long)}
+function linkify(text,c,ts){const gs=glossFor(c).slice().sort((a,b)=>b.t.length-a.t.length);if(!gs.length)return hl(text,ts);
+ const re=new RegExp('\\b('+gs.map(g=>g.t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')\\b','gi');let out='',last=0,m,used=new Set();
+ while((m=re.exec(text))){const g=gs.find(x=>x.t.toLowerCase()===m[1].toLowerCase());if(!g||used.has(g.i)){continue}used.add(g.i);out+=hl(text.slice(last,m.index),ts)+`<button type="button" class="gl" data-g="${g.i}" aria-expanded="false">${esc(m[1])}</button>`;last=m.index+m[1].length}
+ return out+hl(text.slice(last),ts)}
+function gbox(g){return `<div class="gbox" data-gb="${g.i}"><div class="gsrc">Outside definition (web / textbook) — not from his slides</div><b>${esc(g.t)}</b> <span class="gpar">· part of ${esc(g.of)}</span><p>${esc(g.d)}</p><a href="https://www.google.com/search?q=${encodeURIComponent(g.t+' consumer behavior definition')}" target="_blank" rel="noopener">Search Google ↗</a></div>`}
+const ALK={};(window.ALIKE||[]).forEach(k=>k.m.forEach(m=>(ALK[m[0]]=ALK[m[0]]||[]).push(k)));
+function alikeHTML(c){const ks=ALK[c.n]||[];if(!ks.length)return '<p class="hint">No close look-alikes recorded.</p>';
+ return ks.map(k=>`<div class="lk"><h4>${esc(k.t)}</h4><table><thead><tr><th>Concept</th><th>What makes it different</th><th>Words in the question that point here</th></tr></thead><tbody>${k.m.map(m=>`<tr${m[0]===c.n?' class="me"':''}><td>${m[0]===c.n?'<b>'+esc(m[0])+'</b> (this one)':`<a href="#" data-n="${esc(m[0])}">${esc(m[0])}</a>`}</td><td>${esc(m[1])}</td><td>${esc(m[2])}</td></tr>`).join('')}</tbody></table>${k.tip?`<p class="tip"><i>Tell-apart rule:</i> ${esc(k.tip)}</p>`:''}</div>`).join('')}
+function block(c,ts,alts,openG){
+ const id='b'+Math.random().toString(36).slice(2);
+ const sl=slidesFor(c),im=imgsFor(c);
+ const ex=((window.EX||{})[c.n]?`<ol class=ex5>${window.EX[c.n].map(x=>`<li>${linkify(x,c,[])}</li>`).join('')}</ol>`:'')+(c.s?`<p class="s"><i>Example / how it shows up:</i> ${hl(c.s,[])}</p>`:'')+(c.t?`<p class="tr"><i>Trap:</i> ${hl(c.t,[])}</p>`:'')+(c.v||[]).map(x=>`<div class="vs">Not to confuse with <b>${esc(x[0])}</b>: ${hl(x[1],[])}</div>`).join('')+(c.c&&c.c.length?`<p class="cues">Question wording that points here: ${esc(c.c.join(' · '))}</p>`:'');
+ const panels=[`<p class="d">${linkify(c.d,c,ts)}</p>${openG!=null&&GL[openG]?gbox(GL[openG]):''}`,
+  sl.length?sl.map(r=>scard(r,ts)).join(''):'<p class="hint">No slide text found.</p>',
+  ex||'<p class="hint">No examples recorded.</p>',
+  alikeHTML(c),
+  (()=>{const si=slideImgs(sl,12);return (si.length||im.length)?`<div class="ig">${si.join('')}${im.map(vcard).join('')}</div>`:'<p class="hint">No slide image for this concept.</p>'})(),
+  c.pq?`<p class="d">${esc(c.pq)}</p>`:'<p class="hint">No practice exam question on this concept.</p>'];
+ return `<section class="blk" id="${id}"><div class="bh"><h2>${esc(c.n)}</h2><span>${c.l==17?'Review deck':'Lecture '+c.l}</span>${pri(c.p)}</div>`+
+ (alts.length?`<div class="alt">Also could be:${alts.map(a=>`<button type="button" data-alt="${esc(a.n)}">${esc(a.n)}</button>`).join(',')}</div>`:'')+
+ `<div class="bt" role="tablist">${tabsOf.map((t,i)=>`<button role="tab" type="button" data-bt="${i}" aria-selected="${i==0}">${t}${i==1?` (${sl.length})`:i==3?` (${(ALK[c.n]||[]).reduce((a,k)=>a+k.m.length-1,0)})`:i==4?` (${Math.min(slideImgs(sl,12).length,12)+im.length})`:i==5?(c.pq?' (1)':' (0)'):''}</button>`).join('')}</div>`+
+ panels.map((p,i)=>`<div class="bp" data-bp="${i}"${i?' hidden':''}>${p}</div>`).join('')+`</section>`}
+// ---- search index: signal words, slide ownership, vocabulary ----
+(window.ALIKE||[]).forEach(k=>k.m.forEach(m=>{const c=C.find(x=>x.n===m[0]);if(c)c._sig=((c._sig||'')+' '+m[2]).trim()}));
+C.forEach(c=>{c._body=[c.d,c.s,c.t,(c.v||[]).flat().join(' '),((window.EX||{})[c.n]||[]).join(' ')].join(' ');c._bl=c._body.toLowerCase();c._sl=(c._sig||'').toLowerCase()});
+const OWN=new Map();C.forEach(c=>slidesFor(c).forEach(r=>{const k=r.l+'-'+r.s;if(!OWN.has(k))OWN.set(k,[]);OWN.get(k).push(c)}));
+const SLL=S.map(r=>({r,low:(r.t+' '+r.x+' '+r.n).toLowerCase()}));
+const VOC=new Map();function addV(t){(t||'').toLowerCase().replace(/[^a-z0-9' -]+/g,' ').split(/[\s-]+/).forEach(w=>{w=w.replace(/^'+|'+$/g,'');if(w.length>2)VOC.set(w,(VOC.get(w)||0)+1)})}
+C.forEach(c=>{addV(c.n);addV((c.c||[]).join(' '));addV(c._body);addV(c._sig)});GL.forEach(g=>{addV(g.t);addV(g.a.join(' '));addV(g.d)});S.forEach(r=>{addV(r.t);addV(r.x)});
+const VSTEM=new Set([...VOC.keys()].map(stem));
+function dist(a,b,max){if(Math.abs(a.length-b.length)>max)return max+1;const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];for(let j=1;j<=b.length;j++)d[i][j]=i?0:j}
+ for(let i=1;i<=a.length;i++){let rowMin=99;for(let j=1;j<=b.length;j++){const c=a[i-1]===b[j-1]?0:1;d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);rowMin=Math.min(rowMin,d[i][j])}if(rowMin>max)return max+1}return d[a.length][b.length]}
+function fix(v){let changed=false;const out=v.replace(/[A-Za-z][A-Za-z']*/g,w=>{const lw=w.toLowerCase();if(lw.length<4||VOC.has(lw)||VSTEM.has(stem(lw))||STOP.has(lw))return w;
+ const max=lw.length<=5?1:2;let best=null,bd=max+1,bf=0;for(const [k,f] of VOC){if(k[0]!==lw[0]&&k[1]!==lw[1])continue;const dd=dist(lw,k,max);if(dd<=max&&(dd<bd||(dd===bd&&f>bf))){best=k;bd=dd;bf=f}}
+ if(best){changed=true;return best}return w});return changed?out:null}
+function glossHit(v){const ql=v.toLowerCase().trim();if(ql.length<3)return null;return GL.find(g=>g.t.toLowerCase()===ql||g.a.some(a=>a.toLowerCase()===ql))||null}
+function one(v0,nofix){
+ const fx=nofix?null:fix(v0),v=fx||v0,ts=toks(v),ql=v.toLowerCase().trim();
+ const gh=glossHit(v);
+ const slideBoost=new Map();if(ql.length>3&&ql.includes(' ')||ql.length>5){SLL.forEach(o=>{if(o.low.includes(ql))(OWN.get(o.r.l+'-'+o.r.s)||[]).forEach(c=>slideBoost.set(c,(slideBoost.get(c)||0)+6))})}
+ const cs=C.map(c=>{let sc=score(v,ts,c.n,c.c||[],c._body,c.p);
+  if(ql.length>4&&c._bl.includes(ql))sc+=14+ql.split(' ').length*4;
+  if(c._sig){const st=new Set(toks(c._sig));let h=0;ts.forEach(t=>{if(st.has(t))h++});sc+=h*2;if(ql.length>4&&c._sl.includes(ql))sc+=10}
+  sc+=Math.min(slideBoost.get(c)||0,18);
+  if(gh&&gh.of===c.n)sc+=200;
+  return [sc,c]}).filter(x=>x[0]>2).sort((a,b)=>b[0]-a[0]);
+ const note=fx?`<p class="fixn">Showing results for <b>${esc(fx)}</b> <span>(you typed “${esc(v0)}”)</span></p>`:'';
+ if(!cs.length&&fx)return one(v0,true);
+ if(!cs.length)return note+'<p class="hint">No match for “'+esc(v0)+'”. Try a plainer word.</p>';
+ const top=cs[0][1],nameHit=top.n.toLowerCase().includes(ql);
+ const alts=nameHit||gh?[]:cs.slice(1,4).filter(x=>x[0]>=cs[0][0]*0.35).map(x=>x[1]);
+ return note+block(top,ts,alts,gh&&gh.of===top.n?gh.i:null)}
+function run(){
+ const v=q.value.trim();try{sessionStorage.setItem('cbq',v)}catch(e){}
+ if(!v){res.innerHTML='';emp.hidden=false;return}emp.hidden=true;
+ const parts=v.split(';').map(x=>x.trim()).filter(Boolean);
+ res.innerHTML=parts.map(p=>one(p)).join('')}
+res.addEventListener('click',e=>{const t=e.target.closest('[data-bt]');if(t){const k=t.closest('.blk');k.querySelectorAll('[data-bt]').forEach(x=>x.setAttribute('aria-selected',x===t));k.querySelectorAll('[data-bp]').forEach(p=>p.hidden=p.dataset.bp!==t.dataset.bt);return}
+ const g=e.target.closest('.gl');if(g){const k=g.closest('.bp');const ex=k.querySelector(`.gbox[data-gb="${g.dataset.g}"]`);k.querySelectorAll('.gbox').forEach(x=>x.remove());k.querySelectorAll('.gl').forEach(x=>x.setAttribute('aria-expanded','false'));
+  if(!ex){const box=document.createElement('div');box.innerHTML=gbox(GL[+g.dataset.g]);const host=g.closest('p,li');host.after(box.firstElementChild);g.setAttribute('aria-expanded','true')}return}
+ const n=e.target.closest('[data-n]');if(n){e.preventDefault();const k=n.closest('.blk');const c=C.find(x=>x.n===n.dataset.n);if(k&&c){k.outerHTML=block(c,[],[]);}return}
+ const a=e.target.closest('[data-alt]');if(a){const k=a.closest('.blk');const c=C.find(x=>x.n===a.dataset.alt);k.outerHTML=block(c,[],[])}});
+let dt;q.addEventListener('input',()=>{clearTimeout(dt);dt=setTimeout(run,120)});
+document.getElementById('clr').onclick=()=>{q.value='';run();q.focus()};
+document.getElementById('tries').innerHTML=['cognitive learning; stimulus discrimination; instrumental conditioning; stimulus generalization; modeling','didn\'t notice the change','logo hidden inside','doesn\'t care about category','knows it but can\'t recall','distracted','joy','to impress family','independent source','minimum on every feature'].map(x=>`<button type="button">${esc(x)}</button>`).join('');
+document.getElementById('tries').onclick=e=>{const b=e.target.closest('button');if(b){q.value=b.textContent;run();q.focus()}};
+// static tabs
+document.getElementById('tac').innerHTML=T.map(t=>tcard(t,[])).join('');
+document.getElementById('gui').innerHTML=G.map(gtab).join('');
+document.getElementById('lis').innerHTML=L.map(l=>lcard(l,[])).join('');
+document.getElementById('rul').innerHTML=`<p class="tr" style="margin:0 0 14px"><i>Key:</i> ${esc(window.RULES_NOTE)}</p><div class="grid">${R.map(r=>rcard(r,[])).join('')}</div>`;
+document.getElementById('vis').innerHTML=VIS.map(vcard).join('');
+const ALLI=[];Object.keys(window.IMGS).sort((a,b)=>{const[x,y]=a.split('-').map(Number),[u,v]=b.split('-').map(Number);return x-u||y-v}).forEach(k=>{const[l,sn]=k.split('-').map(Number);window.IMGS[k].forEach(([h,d])=>{if(!ALLI.some(z=>z.h==h))ALLI.push({h,d,l,s:sn,k:toks(d).join(' ')})})});
+function drawAll(){const v=document.getElementById('vq').value,t=toks(v);const rows=t.length?ALLI.filter(z=>t.every(w=>z.k.split(' ').includes(w))):ALLI;document.getElementById('vall').innerHTML=rows.map(z=>icard(z.h,z.d,z.l,z.s)).join('')||'<p class="hint">No image matches.</p>'}
+drawAll();document.getElementById('vq').addEventListener('input',drawAll);
+const sorted=[...C].sort((a,b)=>a.n.localeCompare(b.n));let lt='',az='';
+for(const c of sorted){const f=c.n[0].toUpperCase();if(f!==lt){az+=(lt?'</p>':'')+`<h4>${f}</h4><p>`;lt=f}az+=`<a href="#" data-n="${esc(c.n)}">${esc(c.n)}</a>`}
+document.getElementById('az').innerHTML=`<div class="az">${az}</p></div>`;
+document.getElementById('az').onclick=e=>{const a=e.target.closest('a');if(a){e.preventDefault();q.value=a.dataset.n;tab('search');run()}};
+// tabs
+const tabs=[...document.querySelectorAll('nav.tabs button')],secs=[...document.querySelectorAll('section[data-p]')];
+function tab(t){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));secs.forEach(s=>s.classList.toggle('on',s.dataset.p===t));try{sessionStorage.setItem('cbt',t)}catch(e){}}
+tabs.forEach(b=>b.onclick=()=>{tab(b.dataset.t);window.scrollTo(0,0)});
+// lightbox
+const lb=document.getElementById('lb');
+document.addEventListener('click',e=>{const m=e.target.closest('[data-im]');if(m&&!m.closest('#lb')){document.getElementById('lbi').src='img/'+m.dataset.im+'.jpg';document.getElementById('lbt').textContent=m.dataset.cap;lb.classList.add('on');document.getElementById('lbx').focus();return}const b=e.target.closest('[data-v]');if(b&&!b.closest('#lb')){const v=vmap[b.dataset.v];document.getElementById('lbi').src='vis/'+v[0]+'.jpg';document.getElementById('lbt').textContent=v[1];lb.classList.add('on');document.getElementById('lbx').focus()}});
+document.getElementById('lbx').onclick=()=>lb.classList.remove('on');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('on')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(lb.classList.contains('on'))lb.classList.remove('on');else{q.value='';run();q.focus()}}else if(e.key==='/'&&document.activeElement!==q){e.preventDefault();tab('search');q.focus()}});
+q.addEventListener('focus',()=>{if(!document.querySelector('section[data-p=search]').classList.contains('on'))tab('search')});
+try{const sq=sessionStorage.getItem('cbq');if(sq){q.value=sq}const st=sessionStorage.getItem('cbt');if(st)tab(st)}catch(e){}
+run();q.focus();
+}
+</script>
+</body>
+</html>
