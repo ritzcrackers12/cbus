@@ -99,7 +99,7 @@ window.GLOSS=[
 ["instrumental performance","Determinants of satisfaction (instrumental / symbolic / affective)","How well the product physically functions."],
 ["symbolic performance","Determinants of satisfaction (instrumental / symbolic / affective)","Aesthetic or image-enhancing performance — how it makes you look."],
 ["affective performance","Determinants of satisfaction (instrumental / symbolic / affective)","The emotional response that owning or using the product provides."],
-["mere satisfaction","Levels of satisfaction","On the slide's satisfaction continuum (Fig. 12.7) the lowest level of being satisfied, just above dissatisfaction; then contentment, enthusiasm, delight. NOTE: the practice key treats contentment as lowest — check which wording the question uses."],
+["mere satisfaction","Levels of satisfaction","On the slide's satisfaction continuum (Fig. 12.7) the lowest level of being satisfied, just above dissatisfaction; then contentment, enthusiasm, delight."],
 ["contentment","Levels of satisfaction","A calm, low-arousal level of satisfaction; just above mere satisfaction on the continuum."],
 ["delight","Levels of satisfaction","The highest level of satisfaction: performance pleasantly exceeds expectations with surprise and joy."],
 ["voice","Dissatisfaction responses","Complaining directly to the seller/manufacturer."],
