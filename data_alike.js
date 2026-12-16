@@ -1,5 +1,11 @@
 // Look-alike clusters: {t:title, m:[[concept, what makes it different, signal words / synonyms]], tip}
 window.ALIKE=[
+{t:"Thresholds: perceptual threshold vs. JND vs. Weber's law vs. subliminal",m:[
+["Perceptual threshold / just noticeable difference (JND)","Umbrella 'threshold' + its specific case: JND = the smallest change in the SAME stimulus that people notice (differential threshold). For this class, treat perceptual threshold ≈ JND, and pick JND when both appear.","didn't notice the change, reduced/shrank slightly, gradual update, barely noticeable, new and improved, before vs. after"],
+["Weber's law","The rule that sets the size of the JND: the needed change is proportional to the starting level (relative, not absolute).","same $ change, different reaction; relative; percentage; starting price; $10 on $20 vs. $10 on $900; markdowns of at least 20%"],
+["Subliminal perception","Below the ABSOLUTE threshold: the stimulus itself is never consciously perceived.","flashed too quickly, below awareness, hidden message, not consciously seen"],
+["Assimilation and contrast (latitude of acceptance)","Not a threshold: compares a product to OTHER products or expectations (same vs. different).","similar to others, blends in, radically different, stands out"]],
+tip:"Ask: (1) Is the stimulus seen at all? No → subliminal. (2) Did the SAME product change, and was the change noticed? → JND (perceptual threshold). (3) Does the answer depend on the STARTING amount / relative size? → Weber's law. (4) Is it about looking like OTHER products? → assimilation & contrast."},
 {t:"Reference numbers: noticing a change vs. judging a value",m:[
 ["Weber's law","Whether a change is NOTICED depends on its size relative to the starting level (perception).","noticed / didn't notice, same $ change but different reaction, relative, percentage, $10 on $20 vs $10 on $900, bigger base needs bigger change"],
 ["Perceptual threshold / just noticeable difference (JND)","The smallest change a consumer can detect; keeping a change below it means nobody notices.","barely noticed, shrank slightly, didn't notice the change, gradual, subtle, kept below the threshold"],
