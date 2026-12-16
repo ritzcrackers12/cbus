@@ -1,5 +1,14 @@
 // Look-alike clusters: {t:title, m:[[concept, what makes it different, signal words / synonyms]], tip}
 window.ALIKE=[
+{t:"Reference numbers: noticing a change vs. judging a value",m:[
+["Weber's law","Whether a change is NOTICED depends on its size relative to the starting level (perception).","noticed / didn't notice, same $ change but different reaction, relative, percentage, $10 on $20 vs $10 on $900, bigger base needs bigger change"],
+["Perceptual threshold / just noticeable difference (JND)","The smallest change a consumer can detect; keeping a change below it means nobody notices.","barely noticed, shrank slightly, didn't notice the change, gradual, subtle, kept below the threshold"],
+["Anchoring and adjustment","The first number seen pulls the JUDGMENT of value toward it (decision heuristic).","was $X now $Y, MSRP, starting price, first offer, compared to the original price, limit 12 per customer, seems like a deal"],
+["Decoy effect","An inferior extra option makes the target option look better by comparison.","medium priced close to large, dominated option, third option nobody picks, makes the premium look like a bargain"],
+["Framing effect","The same information described as a gain or a loss changes the choice.","90% fat-free vs 10% fat, save vs lose, surcharge vs discount, survival vs mortality"],
+["Loss aversion","Losses feel bigger than equal gains, so 'keep/don't lose' wording motivates more.","don't lose, keep your discount, avoid losing, points expire"],
+["Assimilation and contrast (latitude of acceptance)","Whether a stimulus is seen as the SAME as or DIFFERENT from a reference (other products or expectations).","similar → blends in (assimilation); radically different → stands out (contrast)"]],
+tip:"Ask what the question is about. NOTICING a change → Weber's law / JND (perception). JUDGING whether a price is good because of another number shown → anchoring or decoy (decision heuristics). How the info is WORDED → framing / loss aversion. SAME vs. DIFFERENT from others → assimilation & contrast."},
 {t:"Research data types",m:[
 ["Primary data","Collected new, by you, for this question.","we surveyed, we ran, conducted our own, collected, new study, focus group we held"],
 ["Secondary data","Already exists; collected by someone else or for another purpose.","existing, published, Census, industry report, past records, already available, syndicated"],
